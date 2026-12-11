@@ -22,7 +22,7 @@ using namespace std;
 typedef unsigned long long ull;
 
 ull Dohash(const string& s) {
-	const ull vase = 131;
+	const ull base = 131;
 	ull h = 0;
 	for (char c : s) {
 		h = h * base + (ull)c;
@@ -37,7 +37,7 @@ int main() {
 	int n;
 	cin >> n;
 	cin.ignore();
-	// 吃掉输入n后的换行符
+	// 吃掉输入n后的换行符,这个很重要!
 
 	unordered_set<ull> us;
 	// set和unordered_set的区别:

@@ -1,5 +1,5 @@
 #include<iostream>
-#include<unordered_map>
+#include<unordered_set>
 using namespace std;
 
 // 洛谷-P4305 不重复数字
@@ -15,7 +15,7 @@ int main() {
 	while (T--) {
 		int n;
 		cin >> n;
-		unordered_map<int> seen;
+		unordered_set<int> seen;
 
 		for (int i = 0;i < n;i++) {
 			int x;

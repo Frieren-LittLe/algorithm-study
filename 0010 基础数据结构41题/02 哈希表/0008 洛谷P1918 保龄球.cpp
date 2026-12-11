@@ -29,6 +29,7 @@ int main() {
 	
 	for (int i = 1;i <= n;i++) {
 		int bottles;
+		// 本题需结合键值反转思想，用value存发射点，用key存发射位置的球的数量
 		mp[bottles] = i;
 	}
 
@@ -38,6 +39,8 @@ int main() {
 		int m;
 		cin >> m;
 		cout << mp[m] << '\n';
+		// 当查询的key不存在时，operator[]会自动插入一个默认值并返回。
+		// 对于int来说，默认值就是0，所以mp[m]在不存在的查询下正好输出0,完美符合题目要求
 	}
 	return 0;
 }
