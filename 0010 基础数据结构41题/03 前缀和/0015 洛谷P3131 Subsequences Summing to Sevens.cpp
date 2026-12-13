@@ -2,8 +2,6 @@
 #include<cstring>	// memset定义在<cstring>中
 using namespace std;
 
-const int N = 50010;
-
 // 洛谷-P3131 Subsequences Summing to Seven S
 // 对应内容: 前缀和优化枚举
 // 特性体现: 求一段区间和能被 7 整除的最长长度，利用同余定理:
