@@ -17,6 +17,7 @@ int main() {
 	// 先建立一个前缀和数组，统计前缀和
 
 	for (int i = 1;i < n;i++) {
+		// 仅有n-1条道路，输入n-1次即可
 		long long dist;
 		cin >> dist;
 		pre[i] = pre[i - 1] + dist;
@@ -30,6 +31,7 @@ int main() {
 	}
 	if (k >= n - 1) {
 		cout << 0 << '\n';
+		// 如果k大于等于n-1，直接飞完全称，花费0
 	}
 	else {
 		cout << pre[n - 1] - max_save << '\n';
