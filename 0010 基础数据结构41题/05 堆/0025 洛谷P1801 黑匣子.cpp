@@ -22,15 +22,20 @@ int main() {
 
     int pos = 1;
     for (int i = 1; i <= n; i++) {
+        // 有n次get，所以最终i为n
         for (int j = pos; j <= u[i]; j++) {
+            // 位置不断前进，碰倒u[i](当前判定GET的值)时输出
             A.push(a[j]);
             if ((int)A.size() == i) {
+                // 当A中的元素数目为此时的get值，将其堆顶移入小根堆
                 B.push(A.top());
                 A.pop();
             }
         }
         pos = u[i] + 1;
         cout << B.top() << '\n';
+        // 输出当前get值时，小根堆的堆顶
+        // 然后再把该小根堆堆顶放回大根堆
         A.push(B.top());
         B.pop();
     }
