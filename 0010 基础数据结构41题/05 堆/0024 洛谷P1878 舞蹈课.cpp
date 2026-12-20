@@ -28,9 +28,8 @@ struct P {
         if (d1 != d2) return d1 > d2;
         return l > o.l;
         // 为什么要修改 "<" 号呢，因为priority_queue默认大根堆，内部就是靠 < 比较的
-        // 原版大根堆的规则为:如果 a < b，则认为 b 的优先级高于 a，b 排在堆顶
-        // 新堆的规则为:      如果 a > b，则认为 b 的优先级高于 a，b 排在堆顶，如果a == b 则先返回左边那一个值
-        //                    (主函数的构造中我们使this表示左边的异性对，o表示右边的异性对即可)
+        // 原版大根堆的规则为: a的值小于b的值，a < b 为真
+        // 新堆的规则为:       b 的差值更小且更靠左，a < b 为真
     }
 };
 
@@ -43,13 +42,15 @@ int main() {
     // s = " " + s; 这一步操作可以使s由0_indexed改为1 _indexed
     for (int i = 1; i <= n; i++) cin >> a[i];
 
-    priority_queue<P> pq;
-    vector<P> ans;
+    priority_queue<P> pq;   // 用来存待定答案的堆(即相邻异性对)
+    vector<P> ans;          // 用来存输出的答案
     // 开一个数组专门用来存入和输出答案
     for (int i = 1; i <= n; i++) {
         pre[i] = i - 1;
         nxt[i] = i + 1;
         if (i < n && s[i] != s[i + 1]) pq.push({ i, i + 1 });
+        // pre[i]要一直赋值到n，因为假使最右端那对删掉后，不用 pre[l] 更新 nxt[L] 的话，a[n - 2] 的右指针还会指着已删的 a[n - 1]
+        // 同理，nxt[i]要从1就开始赋值
         // 发现异性对就存入堆中
     }
 
@@ -65,9 +66,12 @@ int main() {
         int L = pre[l], R = nxt[r];
         nxt[L] = R;
         pre[R] = L;
-        // nxt,pre会随着出列而修改
+        // 原本连接关系为: L - l - r - R
+        // 新连接关系为  : L - R (l和r被移除)
         if (L >= 1 && R <= n && s[L] != s[R])
+        // 因为&& 是短路求值，所以提前判断L >= 1和R <= n，防止L, R越界导致s[L], s[R]报错
             pq.push({ L, R });
+        // 当 L和R都不越界且不相等事，存入待定判定的堆中
     }
 
     cout << ans.size() << '\n';
