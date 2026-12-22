@@ -29,25 +29,29 @@ using namespace std;
 const int N = 1e6 + 5;
 int L[N], R[N];
 
+// 前序遍历: 根 -> 左 -> 右
 void pre(int u) {
-    if (u == 0) return;
-    cout << u << ' ';
-    pre(L[u]);
-    pre(R[u]);
+    if (u == 0) return; // 碰到叶子了就跳过当前叶子值
+    cout << u << ' ';   // 先输出第一个值 —— 即"根"
+    pre(L[u]);          // 再不断往左挖掘，边挖边输出当前值
+    pre(R[u]);          // 当左端到底后输出右端
+    // 第n层的pre(L[u])全部过完了会自动回到n - 1层的pre(R[n])
 }
 
-void in(int u) {
-    if (u == 0) return;
-    in(L[u]);
-    cout << u << ' ';
-    in(R[u]);
+// 中序遍历: 左 -> 根 -> 右
+void in(int u) {        
+    if (u == 0) return; // 碰到叶子了就跳过当前叶子值
+    in(L[u]);           // 不断向左挖掘
+    cout << u << ' ';   // 向左挖掘到底了输出当前值
+    in(R[u]);           // 再向右挖掘
 }
 
-void post(int u) {
-    if (u == 0) return;
-    post(L[u]);
-    post(R[u]);
-    cout << u << ' ';
+// 后序遍历: 左 -> 右 -> 根
+void post(int u) {      
+    if (u == 0) return; // 碰到叶子了就跳过当前叶子值
+    post(L[u]);         // 不断向左挖掘
+    post(R[u]);         // 再向右挖掘
+    cout << u << ' ';   // 向右挖到底了输出当前值
 }
 
 int main() {
@@ -59,7 +63,7 @@ int main() {
     for (int i = 1; i <= n; i++) {
         cin >> L[i] >> R[i];
     }
-
+    // 题目约定根节点为 1 号节点，从根开始分别做三种遍历
     pre(1);
     cout << '\n';
     in(1);
